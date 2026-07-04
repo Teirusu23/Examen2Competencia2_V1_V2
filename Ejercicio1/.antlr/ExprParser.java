@@ -17,11 +17,13 @@ public class ExprParser extends Parser {
 		new PredictionContextCache();
 	public static final int
 		PUBLIC=1, PRIVATE=2, CLASS=3, STATIC=4, VOID=5, STRING=6, INT=7, DOUBLE=8, 
-		INTEGER=9, FLOAT=10, IF=11, WHILE=12, FOR=13, CHAR=14, LlaveA=15, ParentA=16, 
-		CorchA=17, CorchC=18, ParentC=19, PuntoComa=20, Igual=21, CompIg=22, LlaveC=23, 
-		Punto=24, Suma=25, Resta=26, Multiplicacion=27, Division=28, Aumento=29, 
-		Decremento=30, Comp=31, Comp2=32, CompIg2=33, AND=34, OR=35, DOBI=36, 
-		CadenaChar=37, CADENA=38, NUM=39, IDENTIFICADOR=40, WS=41;
+		INTEGER=9, FLOAT=10, IF=11, WHILE=12, FOR=13, CHAR=14, ELSE=15, FOREACH=16, 
+		NULL=17, NOT=18, TRUE=19, FALSE=20, RETURN=21, DEFAULT=22, LlaveA=23, 
+		ParentA=24, CorchA=25, CorchC=26, ParentC=27, PuntoComa=28, Coma=29, Igual=30, 
+		CompIg=31, LlaveC=32, Punto=33, Suma=34, Resta=35, Multiplicacion=36, 
+		Division=37, Aumento=38, Decremento=39, Comp=40, Comp2=41, CompIg2=42, 
+		AND=43, OR=44, DOBI=45, DosPunt=46, Neg=47, CaracterNeg=48, Exclamnega=49, 
+		CadenaChar=50, CADENA=51, NUM=52, IDENTIFICADOR=53, WS=54;
 	public static final int
 		RULE_root = 0, RULE_expr = 1;
 	private static String[] makeRuleNames() {
@@ -35,20 +37,23 @@ public class ExprParser extends Parser {
 		return new String[] {
 			null, "'public'", "'private'", "'class'", "'static'", "'void'", "'String'", 
 			"'int'", "'double'", "'integer'", "'float'", "'if'", "'while'", "'for'", 
-			"'char'", "'{'", "'('", "'['", "']'", "')'", "';'", "'='", "'>='", "'}'", 
-			"'.'", "'+'", "'-'", "'*'", "'/'", "'++'", "'--'", "'>'", "'<'", "'<='", 
-			"'&&'", "'||'", "'=='"
+			"'char'", "'else'", "'foreach'", "'null'", "'not'", "'true'", "'false'", 
+			"'return'", "'default'", "'{'", "'('", "'['", "']'", "')'", "';'", "','", 
+			"'='", "'>='", "'}'", "'.'", "'+'", "'-'", "'*'", "'/'", "'++'", "'--'", 
+			"'>'", "'<'", "'<='", "'&&'", "'||'", "'=='", "':'", "'!'", "'~'", "'!='"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
 	private static String[] makeSymbolicNames() {
 		return new String[] {
 			null, "PUBLIC", "PRIVATE", "CLASS", "STATIC", "VOID", "STRING", "INT", 
-			"DOUBLE", "INTEGER", "FLOAT", "IF", "WHILE", "FOR", "CHAR", "LlaveA", 
-			"ParentA", "CorchA", "CorchC", "ParentC", "PuntoComa", "Igual", "CompIg", 
+			"DOUBLE", "INTEGER", "FLOAT", "IF", "WHILE", "FOR", "CHAR", "ELSE", "FOREACH", 
+			"NULL", "NOT", "TRUE", "FALSE", "RETURN", "DEFAULT", "LlaveA", "ParentA", 
+			"CorchA", "CorchC", "ParentC", "PuntoComa", "Coma", "Igual", "CompIg", 
 			"LlaveC", "Punto", "Suma", "Resta", "Multiplicacion", "Division", "Aumento", 
-			"Decremento", "Comp", "Comp2", "CompIg2", "AND", "OR", "DOBI", "CadenaChar", 
-			"CADENA", "NUM", "IDENTIFICADOR", "WS"
+			"Decremento", "Comp", "Comp2", "CompIg2", "AND", "OR", "DOBI", "DosPunt", 
+			"Neg", "CaracterNeg", "Exclamnega", "CadenaChar", "CADENA", "NUM", "IDENTIFICADOR", 
+			"WS"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -178,13 +183,13 @@ public class ExprParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001)\n\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0001"+
+		"\u0004\u00016\n\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0001"+
 		"\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0001\u0001\u0001\u0001\u0000"+
-		"\u0000\u0002\u0000\u0002\u0000\u0001\u0001\u0000\'(\u0007\u0000\u0004"+
-		"\u0001\u0000\u0000\u0000\u0002\u0007\u0001\u0000\u0000\u0000\u0004\u0005"+
-		"\u0003\u0002\u0001\u0000\u0005\u0006\u0005\u0000\u0000\u0001\u0006\u0001"+
-		"\u0001\u0000\u0000\u0000\u0007\b\u0007\u0000\u0000\u0000\b\u0003\u0001"+
-		"\u0000\u0000\u0000\u0000";
+		"\u0000\u0002\u0000\u0002\u0000\u0001\u0001\u000045\u0007\u0000\u0004\u0001"+
+		"\u0000\u0000\u0000\u0002\u0007\u0001\u0000\u0000\u0000\u0004\u0005\u0003"+
+		"\u0002\u0001\u0000\u0005\u0006\u0005\u0000\u0000\u0001\u0006\u0001\u0001"+
+		"\u0000\u0000\u0000\u0007\b\u0007\u0000\u0000\u0000\b\u0003\u0001\u0000"+
+		"\u0000\u0000\u0000";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

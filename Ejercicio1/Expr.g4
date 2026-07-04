@@ -19,6 +19,14 @@ IF: 'if';
 WHILE: 'while';
 FOR: 'for';
 CHAR: 'char';
+ELSE: 'else';
+FOREACH: 'foreach';
+NULL: 'null';
+NOT: 'not';
+TRUE: 'true';
+FALSE: 'false';
+RETURN: 'return';
+DEFAULT: 'default';
 
 LlaveA: '{';
 ParentA: '(';
@@ -26,6 +34,7 @@ CorchA: '[';
 CorchC: ']';
 ParentC: ')';
 PuntoComa: ';' ;
+Coma: ',';
 
 Igual: '=';
 CompIg: '>=';
@@ -43,10 +52,14 @@ CompIg2: '<=';
 AND: '&&';
 OR: '||';
 DOBI: '==';
+DosPunt: ':';
+Neg: '!';
+CaracterNeg: '~';
+Exclamnega: '!=';
 
 CadenaChar:  '\'' ~["\r\n]* '\''; 
 CADENA : '"' ~["\r\n]* '"' ;
-NUM: [+-]?[0-9]+('.'[0-9]+) ;
+NUM: [+-]?[0-9]+('.'[0-9]+)? ;
 IDENTIFICADOR: [_a-zA-Z][a-zA-Z0-9_]* ;
 
 WS: [ \t\r\n]+ -> skip ;

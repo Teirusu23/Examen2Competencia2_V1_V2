@@ -14,12 +14,21 @@ null
 'while'
 'for'
 'char'
+'else'
+'foreach'
+'null'
+'not'
+'true'
+'false'
+'return'
+'default'
 '{'
 '('
 '['
 ']'
 ')'
 ';'
+','
 '='
 '>='
 '}'
@@ -36,6 +45,10 @@ null
 '&&'
 '||'
 '=='
+':'
+'!'
+'~'
+'!='
 null
 null
 null
@@ -58,12 +71,21 @@ IF
 WHILE
 FOR
 CHAR
+ELSE
+FOREACH
+NULL
+NOT
+TRUE
+FALSE
+RETURN
+DEFAULT
 LlaveA
 ParentA
 CorchA
 CorchC
 ParentC
 PuntoComa
+Coma
 Igual
 CompIg
 LlaveC
@@ -80,6 +102,10 @@ CompIg2
 AND
 OR
 DOBI
+DosPunt
+Neg
+CaracterNeg
+Exclamnega
 CadenaChar
 CADENA
 NUM
@@ -92,4 +118,4 @@ expr
 
 
 atn:
-[4, 1, 41, 10, 2, 0, 7, 0, 2, 1, 7, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 2, 0, 2, 0, 1, 1, 0, 39, 40, 7, 0, 4, 1, 0, 0, 0, 2, 7, 1, 0, 0, 0, 4, 5, 3, 2, 1, 0, 5, 6, 5, 0, 0, 1, 6, 1, 1, 0, 0, 0, 7, 8, 7, 0, 0, 0, 8, 3, 1, 0, 0, 0, 0]
+[4, 1, 54, 10, 2, 0, 7, 0, 2, 1, 7, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 2, 0, 2, 0, 1, 1, 0, 52, 53, 7, 0, 4, 1, 0, 0, 0, 2, 7, 1, 0, 0, 0, 4, 5, 3, 2, 1, 0, 5, 6, 5, 0, 0, 1, 6, 1, 1, 0, 0, 0, 7, 8, 7, 0, 0, 0, 8, 3, 1, 0, 0, 0, 0]

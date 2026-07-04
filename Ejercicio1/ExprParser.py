@@ -10,8 +10,8 @@ else:
 
 def serializedATN():
     return [
-        4,1,22,10,2,0,7,0,2,1,7,1,1,0,1,0,1,0,1,1,1,1,1,1,0,0,2,0,2,0,1,
-        1,0,20,21,7,0,4,1,0,0,0,2,7,1,0,0,0,4,5,3,2,1,0,5,6,5,0,0,1,6,1,
+        4,1,52,10,2,0,7,0,2,1,7,1,1,0,1,0,1,0,1,1,1,1,1,1,0,0,2,0,2,0,1,
+        1,0,50,51,7,0,4,1,0,0,0,2,7,1,0,0,0,4,5,3,2,1,0,5,6,5,0,0,1,6,1,
         1,0,0,0,7,8,7,0,0,0,8,3,1,0,0,0,0
     ]
 
@@ -25,15 +25,25 @@ class ExprParser ( Parser ):
 
     sharedContextCache = PredictionContextCache()
 
-    literalNames = [ "<INVALID>", "'public'", "'class'", "'{'", "'static'", 
-                     "'void'", "'('", "'String'", "'['", "']'", "')'", "'int'", 
-                     "'='", "';'", "'if'", "'>='", "'}'", "'.'", "'+'" ]
+    literalNames = [ "<INVALID>", "'public'", "'private'", "'class'", "'static'", 
+                     "'void'", "'String'", "'int'", "'double'", "'integer'", 
+                     "'float'", "'if'", "'while'", "'for'", "'char'", "'else'", 
+                     "'foreach'", "'null'", "'not'", "'true'", "'false'", 
+                     "'{'", "'('", "'['", "']'", "')'", "';'", "','", "'='", 
+                     "'>='", "'}'", "'.'", "'+'", "'-'", "'*'", "'/'", "'++'", 
+                     "'--'", "'>'", "'<'", "'<='", "'&&'", "'||'", "'=='", 
+                     "':'", "'!'", "'~'", "'!='" ]
 
-    symbolicNames = [ "<INVALID>", "PUBLIC", "CLASS", "LlaveA", "STATIC", 
-                      "VOID", "ParentA", "STRING", "CorchA", "CorchC", "ParentC", 
-                      "INT", "Igual", "PuntoComa", "IF", "CompIg", "LlaveC", 
-                      "Punto", "Suma", "CADENA", "NUM", "IDENTIFICADOR", 
-                      "WS" ]
+    symbolicNames = [ "<INVALID>", "PUBLIC", "PRIVATE", "CLASS", "STATIC", 
+                      "VOID", "STRING", "INT", "DOUBLE", "INTEGER", "FLOAT", 
+                      "IF", "WHILE", "FOR", "CHAR", "ELSE", "FOREACH", "NULL", 
+                      "NOT", "TRUE", "FALSE", "LlaveA", "ParentA", "CorchA", 
+                      "CorchC", "ParentC", "PuntoComa", "Coma", "Igual", 
+                      "CompIg", "LlaveC", "Punto", "Suma", "Resta", "Multiplicacion", 
+                      "Division", "Aumento", "Decremento", "Comp", "Comp2", 
+                      "CompIg2", "AND", "OR", "DOBI", "DosPunt", "Neg", 
+                      "CaracterNeg", "Exclamnega", "CadenaChar", "CADENA", 
+                      "NUM", "IDENTIFICADOR", "WS" ]
 
     RULE_root = 0
     RULE_expr = 1
@@ -42,27 +52,57 @@ class ExprParser ( Parser ):
 
     EOF = Token.EOF
     PUBLIC=1
-    CLASS=2
-    LlaveA=3
+    PRIVATE=2
+    CLASS=3
     STATIC=4
     VOID=5
-    ParentA=6
-    STRING=7
-    CorchA=8
-    CorchC=9
-    ParentC=10
-    INT=11
-    Igual=12
-    PuntoComa=13
-    IF=14
-    CompIg=15
-    LlaveC=16
-    Punto=17
-    Suma=18
-    CADENA=19
-    NUM=20
-    IDENTIFICADOR=21
-    WS=22
+    STRING=6
+    INT=7
+    DOUBLE=8
+    INTEGER=9
+    FLOAT=10
+    IF=11
+    WHILE=12
+    FOR=13
+    CHAR=14
+    ELSE=15
+    FOREACH=16
+    NULL=17
+    NOT=18
+    TRUE=19
+    FALSE=20
+    LlaveA=21
+    ParentA=22
+    CorchA=23
+    CorchC=24
+    ParentC=25
+    PuntoComa=26
+    Coma=27
+    Igual=28
+    CompIg=29
+    LlaveC=30
+    Punto=31
+    Suma=32
+    Resta=33
+    Multiplicacion=34
+    Division=35
+    Aumento=36
+    Decremento=37
+    Comp=38
+    Comp2=39
+    CompIg2=40
+    AND=41
+    OR=42
+    DOBI=43
+    DosPunt=44
+    Neg=45
+    CaracterNeg=46
+    Exclamnega=47
+    CadenaChar=48
+    CADENA=49
+    NUM=50
+    IDENTIFICADOR=51
+    WS=52
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -140,7 +180,7 @@ class ExprParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 7
             _la = self._input.LA(1)
-            if not(_la==20 or _la==21):
+            if not(_la==50 or _la==51):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
